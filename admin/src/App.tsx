@@ -2042,14 +2042,18 @@ export default function App() {
         : 'text-[#33506e] hover:text-[#0c4a6e] hover:bg-sky-50/80'
     }`;
 
+  const adminBase = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  const adminRootPath = adminBase || '/';
+  const adminLoginPath = `${adminBase}/login`;
+
   useEffect(() => {
     if (typeof window === 'undefined' || activePortalMode !== 'hq') return;
-    if (!hqAuthed && window.location.pathname !== '/login') {
-      window.history.replaceState({}, '', '/login');
-    } else if (hqAuthed && window.location.pathname === '/login') {
-      window.history.replaceState({}, '', '/');
+    if (!hqAuthed && window.location.pathname !== adminLoginPath) {
+      window.history.replaceState({}, '', adminLoginPath);
+    } else if (hqAuthed && window.location.pathname === adminLoginPath) {
+      window.history.replaceState({}, '', adminRootPath);
     }
-  }, [activePortalMode, hqAuthed]);
+  }, [activePortalMode, hqAuthed, adminLoginPath, adminRootPath]);
 
   const handleHqLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -2060,8 +2064,8 @@ export default function App() {
       setHqUser(data?.user || AdminApi.getStoredUser());
       setHqAuthed(true);
       setLoginPassword('');
-      if (typeof window !== 'undefined' && window.location.pathname === '/login') {
-        window.history.replaceState({}, '', '/');
+      if (typeof window !== 'undefined' && window.location.pathname === adminLoginPath) {
+        window.history.replaceState({}, '', adminRootPath);
       }
       showToast(`Signed in as ${data?.user?.name || 'Admin'}`);
     } catch (err: any) {
@@ -2076,7 +2080,7 @@ export default function App() {
     setHqAuthed(false);
     setHqUser(null);
     if (typeof window !== 'undefined') {
-      window.history.replaceState({}, '', '/login');
+      window.history.replaceState({}, '', adminLoginPath);
     }
     showToast('Signed out of Reneoo Cyber Console');
   };
@@ -2803,7 +2807,7 @@ export default function App() {
 
                 {/* Live Storefront Link */}
                 <a
-                  href="http://localhost:3000"
+                  href={import.meta.env?.VITE_STORE_URL || '/'}
                   target="_blank"
                   rel="noreferrer"
                   className={`w-full flex items-center ${
@@ -4174,12 +4178,12 @@ export default function App() {
                   <p className="text-sm text-[#64809c] mt-1">
                     Interactive Swagger API Explorer:{' '}
                     <a
-                      href="http://localhost:4000/api/docs"
+                      href={`${import.meta.env?.VITE_API_URL || '/api'}/docs`}
                       target="_blank"
                       rel="noreferrer"
                       className="text-[#0284c7] hover:text-[#0369a1] underline font-bold"
                     >
-                      http://localhost:4000/api/docs
+                      {`${import.meta.env?.VITE_API_URL || '/api'}/docs`}
                     </a>
                   </p>
                 </div>

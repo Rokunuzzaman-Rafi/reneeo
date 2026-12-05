@@ -21,7 +21,8 @@ export const metadata: Metadata = {
 
 async function getLiveProducts(): Promise<Product[]> {
   try {
-    const res = await fetch('http://localhost:4000/api/products', { cache: 'no-store' });
+    const apiBase = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+    const res = await fetch(`${apiBase}/products`, { cache: 'no-store' });
     if (res.ok) {
       const json = await res.json();
       const list = json.data || json;

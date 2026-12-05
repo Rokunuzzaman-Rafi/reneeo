@@ -1267,7 +1267,8 @@ function StoryEditorModal({ article, onClose, onSaved, showToast }: EditorModalP
         try {
           const dataUri = reader.result as string;
           const res = await AdminApi.uploadArticleImage(dataUri, file.name);
-          const fullUrl = res.url.startsWith('http') ? res.url : `http://localhost:4000${res.url}`;
+          const apiOrigin = (import.meta.env?.VITE_API_URL || '').replace(/\/api\/?$/, '');
+          const fullUrl = res.url.startsWith('http') ? res.url : `${apiOrigin}${res.url}`;
           resolve(fullUrl);
         } catch (err) {
           reject(err);

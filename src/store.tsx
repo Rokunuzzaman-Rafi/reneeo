@@ -428,7 +428,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
     // Persist profile changes and avatar to database
     try {
-      fetch(`http://localhost:4000/api/users/${sessionId}/profile`, {
+      fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api'}/users/${sessionId}/profile`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -481,7 +481,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setOrders((os) => [o, ...os]);
 
     if (typeof window !== 'undefined') {
-      fetch('http://localhost:4000/api/orders', {
+      fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api'}/orders`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

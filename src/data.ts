@@ -534,7 +534,8 @@ export async function syncStorefrontDataFromBackend() {
   if (typeof window === 'undefined') return;
 
   try {
-    const res = await fetch('http://localhost:4000/api/products');
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+    const res = await fetch(`${apiBase}/products`);
     if (res.ok) {
       const json = await res.json();
       const list = json?.data || json;
@@ -577,7 +578,7 @@ export async function syncStorefrontDataFromBackend() {
   }
 
   try {
-    const res = await fetch('http://localhost:4000/api/settings');
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api'}/settings`);
     if (res.ok) {
       const json = await res.json();
       const settings = json?.data || json;
@@ -596,7 +597,7 @@ export async function syncStorefrontDataFromBackend() {
   }
 
   try {
-    const res = await fetch('http://localhost:4000/api/settings/trade-in/models');
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api'}/settings/trade-in/models`);
     if (res.ok) {
       const json = await res.json();
       const models = json?.data || json;

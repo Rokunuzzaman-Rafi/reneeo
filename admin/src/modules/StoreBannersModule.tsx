@@ -368,7 +368,7 @@ export function StoreBannersModule({
           )}
 
           <a
-            href="http://localhost:3000"
+            href={import.meta.env?.VITE_STORE_URL || '/'}
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 shadow-xs transition-colors cursor-pointer"

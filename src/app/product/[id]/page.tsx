@@ -13,7 +13,8 @@ interface Props {
 async function fetchLiveProduct(id: string): Promise<Product | null> {
   let product = PRODUCTS.find((x) => x.id === id) || null;
   try {
-    const res = await fetch(`http://localhost:4000/api/products/${id}`, { cache: 'no-store' });
+    const apiBase = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+    const res = await fetch(`${apiBase}/products/${id}`, { cache: 'no-store' });
     if (res.ok) {
       const live = await res.json();
       const item = live?.data || live;

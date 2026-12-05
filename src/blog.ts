@@ -446,7 +446,7 @@ export function mapBackendArticleToPost(p: any): Post {
 export async function syncBlogFromBackend() {
   if (typeof window === 'undefined') return;
   try {
-    const res = await fetch('http://localhost:4000/api/blog?published=true');
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api'}/blog?published=true`);
     if (res.ok) {
       const json = await res.json();
       const list = json?.data || json;
